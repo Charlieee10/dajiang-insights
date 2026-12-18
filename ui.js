@@ -675,16 +675,11 @@
   });
   let resizeTimer;
   window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(drawCharts,90)});
-  async function boot(){
-    const embedded=$('data-snapshot');
-    if(embedded){
-      const binary=Uint8Array.from(atob(embedded.textContent.trim()),char=>char.charCodeAt(0));
-      data=await new Response(new Blob([binary]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
-    }else{
-      const reply=await fetch('./facts.bin');
-      if(!reply.ok)throw Error('Data fetch failed');
-      data=await new Response(reply.body.pipeThrough(new DecompressionStream('gzip'))).json();
-    }
+  // The authenticated login flow supplies a successfully decrypted snapshot.
+  async function boot(snapshot){
+    if(data)throw new Error('Already initialized');
+    if(!snapshot||!snapshot.meta||!snapshot.products||!snapshot.finance)throw new Error('Invalid snapshot');
+    data=snapshot;
     BI.prepare(data);
     $('coverage').textContent='财务覆盖至 '+BI.dateISO(data.meta.ranges.finance[1]);
     Object.keys(config).forEach(setup);
@@ -693,8 +688,5 @@
     observer.observe(document.querySelector('.top'));
     dataPages();show(active);
   }
-  boot().catch(error=>{
-    console.error(error);
-    $('dashboard').innerHTML='<p class="notice">经营数据未能加载，请刷新页面后重试。</p>';
-  });
+  window.EcomUnlock=boot;
 })();
