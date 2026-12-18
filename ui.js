@@ -625,7 +625,7 @@
       if(current)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');
     });
     $('crumb').textContent=navNames[id];
-    document.title=navNames[id]+'｜大江电商运营中心';
+    document.title=navNames[id]+'｜大江京东数据运营平台';
     if(data&&config[id]){update(id);measureFilters()}syncNav();
   }
   document.addEventListener('click',e=>{

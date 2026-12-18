@@ -55,3 +55,6 @@
 @media(max-width:750px){.auth-session{gap:6px}.auth-session .auth-admin{display:none}.main .top{gap:8px}.main .jumpbar{min-width:0}.auth-signout{padding-inline:7px}}
 @media(max-width:440px){.auth-screen{padding:16px}.auth-card{padding:28px 24px;border-radius:16px}.auth-card h1{font-size:23px}.auth-brand{margin-bottom:22px}}
 @media(prefers-reduced-motion:reduce){.auth-submit,.auth-input input{transition:none}}
+
+/* Brand identity */
+.auth-mark{display:block;object-fit:cover;background:none}
